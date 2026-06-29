@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package>
+  <metadata>
+    <id>MzLib.Readers.x64</id>
+    <version>1.0.580</version>
+    <title>MzLib.Readers.x64</title>
+    <authors>Stef S.</authors>
+    <owners>Stef S.</owners>
+    <license type="expression">LGPL-3.0-or-later</license>
+    <projectUrl>https://github.com/smith-chem-wisc/mzLib</projectUrl>
+    <icon>images\mzLib.png</icon>
+    <description>x64-native mass spectrometry readers (Thermo, Bruker BAF, timsTOF) for mzLib. Requires the mzLib package.</description>
+    <tags>Chemistry Spectrometry</tags>
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="mzLib" version="1.0.580" />
+        <dependency id="System.Data.SQLite.Core" version="1.0.118" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="mzLib.png" target="images\" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Readers.x64.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Thermo\ThermoFisher.CommonCore.BackgroundSubtraction.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Thermo\ThermoFisher.CommonCore.Data.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Thermo\ThermoFisher.CommonCore.MassPrecisionEstimator.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Thermo\ThermoFisher.CommonCore.RawFileReader.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\timsdata.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\timsdata.lib" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Bruker\msvcp110.dll" target="lib\net10.0" />
+    <file src="Readers.x64\bin\x64\Release\net10.0\Bruker\msvcr110.dll" target="lib\net10.0" />
+  </files>
+</package>
