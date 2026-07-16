@@ -17,6 +17,27 @@ GitHub release tags are recoreded here: https://github.com/smith-chem-wisc/mzLib
 
 # Building
 
+## Platforms
+
+The `mzLib` package is AnyCPU. Nothing it ships binds to a native library, so
+its assemblies are MSIL and run in any process architecture.
+
+Everything x64-native lives in `mzLib.Readers.x64`: the Thermo, Bruker and
+timsTOF readers, which P/Invoke x64-only libraries. That package is x64 and only
+consumers who need those readers take the constraint on.
+
+`mzLib.sln` maps every project to `Any CPU` except `Readers.x64` (native
+readers) and `Test` (references `Readers.x64`), which build x64. The
+configuration names are still `Debug|x64` / `Release|x64`, so `dotnet build` in
+`mzLib/` behaves as before; only the per-project mappings differ. As a result,
+AnyCPU projects output to `bin/Release` and the two x64 projects to
+`bin/x64/Release` — the nuspecs pack from the matching paths.
+
+Note that `<Platforms>x64</Platforms>` in a csproj is only IDE metadata and does
+not set `$(Platform)`. The solution mapping is what decides, so change it there.
+
+## Thermo libraries
+
 The `Readers.x64` project depends on `ThermoFisher.CommonCore.*`, which Thermo
 does not publish to nuget.org. Thermo distributes the packages as files in their
 [RawFileReader](https://github.com/thermofisherlsms/RawFileReader) repository,
