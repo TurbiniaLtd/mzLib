@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <package>
   <metadata>
     <id>mzLib</id>
@@ -56,47 +56,47 @@
   <files>
     <file src="mzLib.png" target="images\" />
     <!--net10.0 target-->
-    <file src="BayesianEstimation\bin\x64\Release\net10.0\BayesianEstimation.dll" target="lib\net10.0" />
-    <file src="Chemistry\bin\x64\Release\net10.0\Chemistry.dll" target="lib\net10.0" />
-    <file src="Chromatography\bin\x64\Release\net10.0\Chromatography.dll" target="lib\net10.0" />
-    <file src="FlashLFQ\bin\x64\Release\net10.0\FlashLFQ.dll" target="lib\net10.0" />
-    <file src="Quantification\bin\x64\Release\net10.0\Quantification.dll" target="lib\net10.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\MassSpectrometry.dll" target="lib\net10.0" />
-    <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.dll" target="lib\net10.0" />
-    <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.XmlSerializers.dll" target="lib\net10.0" />
-    <file src="SpectralAveraging\bin\x64\Release\net10.0\SpectralAveraging.dll" target="lib\net10.0" />
-    <file src="MzLibUtil\bin\x64\Release\net10.0\MzLibUtil.dll" target="lib\net10.0" />
-    <file src="Omics\bin\x64\Release\net10.0\Omics.dll" target="lib\net10.0" />
-    <file src="PepXML\bin\x64\Release\net10.0\PepXML.dll" target="lib\net10.0" />
-    <file src="PredictionClients\bin\x64\Release\net10.0\PredictionClients.dll" target="lib\net10.0" />
-    <file src="Proteomics\bin\x64\Release\net10.0\Proteomics.dll" target="lib\net10.0" />
-    <file src="UsefulProteomicsDatabases\bin\x64\Release\net10.0\UniProtKB_columnNamesForProgrammaticAccess.txt" target="lib\net10.0" />
-    <file src="Readers\bin\x64\Release\net10.0\Readers.dll" target="lib\net10.0" />
-    <file src="Readers\bin\x64\Release\net10.0\Readers.XmlSerializers.dll" target="lib\net10.0" />
-    <file src="UsefulProteomicsDatabases\bin\x64\Release\net10.0\UsefulProteomicsDatabases.dll" target="lib\net10.0" />
-    <file src="UsefulProteomicsDatabases\bin\x64\Release\net10.0\UsefulProteomicsDatabases.XmlSerializers.dll" target="lib\net10.0" />
-    <file src="Transcriptomics\bin\x64\Release\net10.0\Transcriptomics.dll" target="lib\net10.0" />
+    <file src="BayesianEstimation\bin\Release\net10.0\BayesianEstimation.dll" target="lib\net10.0" />
+    <file src="Chemistry\bin\Release\net10.0\Chemistry.dll" target="lib\net10.0" />
+    <file src="Chromatography\bin\Release\net10.0\Chromatography.dll" target="lib\net10.0" />
+    <file src="FlashLFQ\bin\Release\net10.0\FlashLFQ.dll" target="lib\net10.0" />
+    <file src="Quantification\bin\Release\net10.0\Quantification.dll" target="lib\net10.0" />
+    <file src="MassSpectrometry\bin\Release\net10.0\MassSpectrometry.dll" target="lib\net10.0" />
+    <file src="MzIdentML\bin\Release\net10.0\MzIdentML.dll" target="lib\net10.0" />
+    <file src="MzIdentML\bin\Release\net10.0\MzIdentML.XmlSerializers.dll" target="lib\net10.0" />
+    <file src="SpectralAveraging\bin\Release\net10.0\SpectralAveraging.dll" target="lib\net10.0" />
+    <file src="MzLibUtil\bin\Release\net10.0\MzLibUtil.dll" target="lib\net10.0" />
+    <file src="Omics\bin\Release\net10.0\Omics.dll" target="lib\net10.0" />
+    <file src="PepXML\bin\Release\net10.0\PepXML.dll" target="lib\net10.0" />
+    <file src="PredictionClients\bin\Release\net10.0\PredictionClients.dll" target="lib\net10.0" />
+    <file src="Proteomics\bin\Release\net10.0\Proteomics.dll" target="lib\net10.0" />
+    <file src="UsefulProteomicsDatabases\bin\Release\net10.0\UniProtKB_columnNamesForProgrammaticAccess.txt" target="lib\net10.0" />
+    <file src="Readers\bin\Release\net10.0\Readers.dll" target="lib\net10.0" />
+    <file src="Readers\bin\Release\net10.0\Readers.XmlSerializers.dll" target="lib\net10.0" />
+    <file src="UsefulProteomicsDatabases\bin\Release\net10.0\UsefulProteomicsDatabases.dll" target="lib\net10.0" />
+    <file src="UsefulProteomicsDatabases\bin\Release\net10.0\UsefulProteomicsDatabases.XmlSerializers.dll" target="lib\net10.0" />
+    <file src="Transcriptomics\bin\Release\net10.0\Transcriptomics.dll" target="lib\net10.0" />
     <!--net10.0-windows target with mzPlot-->
-    <file src="mzPlot\bin\x64\Release\net10.0-windows\mzPlot.dll" target="lib\net10.0-windows7.0" />
-    <file src="BayesianEstimation\bin\x64\Release\net10.0\BayesianEstimation.dll" target="lib\net10.0-windows7.0" />
-    <file src="Chemistry\bin\x64\Release\net10.0\Chemistry.dll" target="lib\net10.0-windows7.0" />
-    <file src="Chromatography\bin\x64\Release\net10.0\Chromatography.dll" target="lib\net10.0-windows7.0" />
-    <file src="FlashLFQ\bin\x64\Release\net10.0\FlashLFQ.dll" target="lib\net10.0-windows7.0" />
-    <file src="Quantification\bin\x64\Release\net10.0\Quantification.dll" target="lib\net10.0-windows7.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\MassSpectrometry.dll" target="lib\net10.0-windows7.0" />
-    <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.dll" target="lib\net10.0-windows7.0" />
-    <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
-    <file src="SpectralAveraging\bin\x64\Release\net10.0\SpectralAveraging.dll" target="lib\net10.0-windows7.0" />
-    <file src="MzLibUtil\bin\x64\Release\net10.0\MzLibUtil.dll" target="lib\net10.0-windows7.0" />
-    <file src="Omics\bin\x64\Release\net10.0\Omics.dll" target="lib\net10.0-windows7.0" />
-    <file src="PepXML\bin\x64\Release\net10.0\PepXML.dll" target="lib\net10.0-windows7.0" />
-    <file src="PredictionClients\bin\x64\Release\net10.0\PredictionClients.dll" target="lib\net10.0-windows7.0" />
-    <file src="Proteomics\bin\x64\Release\net10.0\Proteomics.dll" target="lib\net10.0-windows7.0" />
-    <file src="UsefulProteomicsDatabases\bin\x64\Release\net10.0\UniProtKB_columnNamesForProgrammaticAccess.txt" target="lib\net10.0-windows7.0" />
-    <file src="Readers\bin\x64\Release\net10.0\Readers.dll" target="lib\net10.0-windows7.0" />
-    <file src="Readers\bin\x64\Release\net10.0\Readers.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
-    <file src="UsefulProteomicsDatabases\bin\x64\Release\net10.0\UsefulProteomicsDatabases.dll" target="lib\net10.0-windows7.0" />
-    <file src="UsefulProteomicsDatabases\bin\x64\Release\net10.0\UsefulProteomicsDatabases.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
-    <file src="Transcriptomics\bin\x64\Release\net10.0\Transcriptomics.dll" target="lib\net10.0-windows7.0" />
+    <file src="mzPlot\bin\Release\net10.0-windows\mzPlot.dll" target="lib\net10.0-windows7.0" />
+    <file src="BayesianEstimation\bin\Release\net10.0\BayesianEstimation.dll" target="lib\net10.0-windows7.0" />
+    <file src="Chemistry\bin\Release\net10.0\Chemistry.dll" target="lib\net10.0-windows7.0" />
+    <file src="Chromatography\bin\Release\net10.0\Chromatography.dll" target="lib\net10.0-windows7.0" />
+    <file src="FlashLFQ\bin\Release\net10.0\FlashLFQ.dll" target="lib\net10.0-windows7.0" />
+    <file src="Quantification\bin\Release\net10.0\Quantification.dll" target="lib\net10.0-windows7.0" />
+    <file src="MassSpectrometry\bin\Release\net10.0\MassSpectrometry.dll" target="lib\net10.0-windows7.0" />
+    <file src="MzIdentML\bin\Release\net10.0\MzIdentML.dll" target="lib\net10.0-windows7.0" />
+    <file src="MzIdentML\bin\Release\net10.0\MzIdentML.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
+    <file src="SpectralAveraging\bin\Release\net10.0\SpectralAveraging.dll" target="lib\net10.0-windows7.0" />
+    <file src="MzLibUtil\bin\Release\net10.0\MzLibUtil.dll" target="lib\net10.0-windows7.0" />
+    <file src="Omics\bin\Release\net10.0\Omics.dll" target="lib\net10.0-windows7.0" />
+    <file src="PepXML\bin\Release\net10.0\PepXML.dll" target="lib\net10.0-windows7.0" />
+    <file src="PredictionClients\bin\Release\net10.0\PredictionClients.dll" target="lib\net10.0-windows7.0" />
+    <file src="Proteomics\bin\Release\net10.0\Proteomics.dll" target="lib\net10.0-windows7.0" />
+    <file src="UsefulProteomicsDatabases\bin\Release\net10.0\UniProtKB_columnNamesForProgrammaticAccess.txt" target="lib\net10.0-windows7.0" />
+    <file src="Readers\bin\Release\net10.0\Readers.dll" target="lib\net10.0-windows7.0" />
+    <file src="Readers\bin\Release\net10.0\Readers.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
+    <file src="UsefulProteomicsDatabases\bin\Release\net10.0\UsefulProteomicsDatabases.dll" target="lib\net10.0-windows7.0" />
+    <file src="UsefulProteomicsDatabases\bin\Release\net10.0\UsefulProteomicsDatabases.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
+    <file src="Transcriptomics\bin\Release\net10.0\Transcriptomics.dll" target="lib\net10.0-windows7.0" />
   </files>
 </package>
