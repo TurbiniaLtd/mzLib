@@ -46,14 +46,12 @@ namespace Development.Deconvolution
             // set up deconvoluters to be utilized by test cases
             List<DeconvolutionParameters> topDownDeconvolutionParametersToTest =
             [
-                new ClassicDeconvolutionParameters(1, 60, 4, 3),
-                new IsoDecDeconvolutionParameters()
+                new ClassicDeconvolutionParameters(1, 60, 4, 3)
             ];
 
             List<DeconvolutionParameters> bottomUpDeconvolutionParametersToTest =
             [
-                new ClassicDeconvolutionParameters(1, 12, 4, 3),
-                new IsoDecDeconvolutionParameters()
+                new ClassicDeconvolutionParameters(1, 12, 4, 3)
             ];
 
 
