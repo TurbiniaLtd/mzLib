@@ -1,0 +1,32 @@
+<Project>
+
+  <PropertyGroup>
+    <!--
+      Default version stamped into every assembly. Release CI overrides this by
+      passing an explicit Version from the git tag, which takes precedence.
+
+      AssemblyVersion and FileVersion are derived from the numeric part of
+      Version, so a prerelease suffix never reaches them: a -suffix package
+      still ships assemblies stamped with a plain 1.0.580.
+
+      No prerelease suffix is set here, deliberately. Supply it per build so
+      this repository stays independent of any one feed's naming:
+        dotnet build -c Release -p:VersionSuffix=<suffix>
+    -->
+    <VersionPrefix>1.0.580</VersionPrefix>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!--
+      ContinuousIntegrationBuild normalises embedded source paths, which is what
+      makes Release output byte-for-byte identical across machines and checkout
+      locations. It also means a local Release build resolves sources through
+      SourceLink rather than your working copy.
+    -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <Deterministic>true</Deterministic>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+</Project>

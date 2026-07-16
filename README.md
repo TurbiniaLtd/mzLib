@@ -41,6 +41,57 @@ submodule is initialised.
 Use of the Thermo libraries is subject to Thermo's own licence terms, which are
 included in the RawFileReader repository.
 
+## Versioning
+
+`mzLib/Directory.Build.props` sets `VersionPrefix`, which is the version stamped
+into every assembly. Release CI overrides it with the git tag via `/p:Version=`.
+
+`AssemblyVersion` and `FileVersion` are derived from the numeric part of the
+version, so a prerelease suffix never reaches them. A suffixed package still
+ships assemblies stamped with a plain numeric version; the suffix appears only
+in `AssemblyInformationalVersion`, alongside the commit SHA:
+
+```
+dotnet build -c Release
+    Asm=1.0.580.0  File=1.0.580.0  Info=1.0.580+<sha>
+
+dotnet build -c Release -p:VersionSuffix=preview.1
+    Asm=1.0.580.0  File=1.0.580.0  Info=1.0.580-preview.1+<sha>
+```
+
+No prerelease suffix is committed. Supply one per build, so the repository stays
+independent of any particular feed's naming.
+
+## Packing
+
+Both nuspecs take their version at pack time:
+
+```
+nuget pack mzLib.nuspec               -Version 1.0.580 -Properties Configuration=Release
+nuget pack mzLib.Readers.x64.nuspec   -Version 1.0.580 -Properties Configuration=Release
+```
+
+`mzLib.Readers.x64.nuspec` uses the `$version$` token for both its own version
+and its `mzLib` dependency, so the two cannot drift apart: pass a suffixed
+version and the dependency follows it.
+
+That dependency is written `[$version$]`, an exact-version range rather than
+NuGet's default minimum. Readers.x64 is compiled against assemblies that ship
+inside the mzLib package and registers itself into its reader registry, so a
+mixed pair is not a supported combination. The bracket makes a mismatch fail at
+restore instead of silently resolving to a newer mzLib.
+
+`$version$` expands to the whole version string, prerelease suffix included, so
+the two packages are released in lockstep: **pack and push both at the same
+`-Version`, every time**. Re-releasing mzLib alone means re-releasing
+Readers.x64 at the same new version too, even when nothing in it changed. That
+version churn is deliberate — it is what makes a mismatched pair impossible to
+publish.
+
+Release builds are reproducible: `ContinuousIntegrationBuild` normalises embedded
+source paths, so the same commit produces byte-for-byte identical assemblies
+regardless of machine or checkout location.
+
 # Usage
 ## Reading Spectra Files
 To read Thermo or mzML files, use
