@@ -15,6 +15,32 @@ NuGet packages are released here: https://www.nuget.org/packages/mzLib/
 
 GitHub release tags are recoreded here: https://github.com/smith-chem-wisc/mzLib/releases
 
+# Building
+
+The `Readers.x64` project depends on `ThermoFisher.CommonCore.*`, which Thermo
+does not publish to nuget.org. Thermo distributes the packages as files in their
+[RawFileReader](https://github.com/thermofisherlsms/RawFileReader) repository,
+referenced here as a submodule at `ThirdParty/RawFileReader`. The `nuget.config`
+at the repository root points a package source at it.
+
+Clone with submodules:
+
+```
+git clone --recurse-submodules <repository-url>
+```
+
+If you have already cloned without them:
+
+```
+git submodule update --init
+```
+
+Restore cannot resolve `ThermoFisher.CommonCore.RawFileReader` until the
+submodule is initialised.
+
+Use of the Thermo libraries is subject to Thermo's own licence terms, which are
+included in the RawFileReader repository.
+
 # Usage
 ## Reading Spectra Files
 To read Thermo or mzML files, use

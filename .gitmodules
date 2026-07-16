@@ -1,0 +1,3 @@
+[submodule "ThirdParty/RawFileReader"]
+	path = ThirdParty/RawFileReader
+	url = https://github.com/thermofisherlsms/RawFileReader.git
