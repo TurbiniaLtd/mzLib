@@ -62,10 +62,6 @@
     <file src="FlashLFQ\bin\x64\Release\net10.0\FlashLFQ.dll" target="lib\net10.0" />
     <file src="Quantification\bin\x64\Release\net10.0\Quantification.dll" target="lib\net10.0" />
     <file src="MassSpectrometry\bin\x64\Release\net10.0\MassSpectrometry.dll" target="lib\net10.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\isodeclib.dll" target="lib\net10.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\libmmd.dll" target="lib\net10.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\svml_dispmd.dll" target="lib\net10.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\isogenmass.dll" target="lib\net10.0" />
     <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.dll" target="lib\net10.0" />
     <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.XmlSerializers.dll" target="lib\net10.0" />
     <file src="SpectralAveraging\bin\x64\Release\net10.0\SpectralAveraging.dll" target="lib\net10.0" />
@@ -88,10 +84,6 @@
     <file src="FlashLFQ\bin\x64\Release\net10.0\FlashLFQ.dll" target="lib\net10.0-windows7.0" />
     <file src="Quantification\bin\x64\Release\net10.0\Quantification.dll" target="lib\net10.0-windows7.0" />
     <file src="MassSpectrometry\bin\x64\Release\net10.0\MassSpectrometry.dll" target="lib\net10.0-windows7.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\isodeclib.dll" target="lib\net10.0-windows7.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\libmmd.dll" target="lib\net10.0-windows7.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\svml_dispmd.dll" target="lib\net10.0-windows7.0" />
-    <file src="MassSpectrometry\bin\x64\Release\net10.0\isogenmass.dll" target="lib\net10.0-windows7.0" />
     <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.dll" target="lib\net10.0-windows7.0" />
     <file src="MzIdentML\bin\x64\Release\net10.0\MzIdentML.XmlSerializers.dll" target="lib\net10.0-windows7.0" />
     <file src="SpectralAveraging\bin\x64\Release\net10.0\SpectralAveraging.dll" target="lib\net10.0-windows7.0" />
