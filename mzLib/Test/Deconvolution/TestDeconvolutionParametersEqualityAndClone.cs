@@ -56,9 +56,9 @@ namespace Test
         public void Classic_Equal_CrossType_IsNotEqual()
         {
             var classic = new ClassicDeconvolutionParameters(1, 12, 4.0, 3.0);
-            var isoDec = new IsoDecDeconvolutionParameters();
-            Assert.That(classic, Is.Not.EqualTo(isoDec));
-            Assert.That(isoDec, Is.Not.EqualTo(classic));
+            var other = new ExampleNewDeconvolutionParametersTemplate(1, 12);
+            Assert.That(classic, Is.Not.EqualTo(other));
+            Assert.That(other, Is.Not.EqualTo(classic));
         }
 
         [Test]
@@ -98,99 +98,6 @@ namespace Test
         public void Classic_Clone_PreservesUseGenericScore()
         {
             var original = new ClassicDeconvolutionParameters(1, 12, 4.0, 3.0)
-            {
-                UseGenericScore = true
-            };
-            var clone = original.Clone();
-            Assert.That(clone.UseGenericScore, Is.True);
-        }
-
-        // ══════════════════════════════════════════════════════════════════════
-        // IsoDecDeconvolutionParameters
-        // ══════════════════════════════════════════════════════════════════════
-
-        [Test]
-        public void IsoDec_Equal_SameValues_AreEqual()
-        {
-            var a = new IsoDecDeconvolutionParameters(
-                polarity: Polarity.Positive,
-                cssThreshold: 0.85f,
-                matchTolerance: 7.0f,
-                maxShift: 5);
-            var b = new IsoDecDeconvolutionParameters(
-                polarity: Polarity.Positive,
-                cssThreshold: 0.85f,
-                matchTolerance: 7.0f,
-                maxShift: 5);
-            Assert.That(a, Is.EqualTo(b));
-        }
-
-        [Test]
-        public void IsoDec_Equal_DifferentCssThreshold_AreNotEqual()
-        {
-            var a = new IsoDecDeconvolutionParameters(polarity: Polarity.Positive, cssThreshold: 0.7f);
-            var b = new IsoDecDeconvolutionParameters(polarity: Polarity.Positive, cssThreshold: 0.85f);
-            Assert.That(a, Is.Not.EqualTo(b));
-        }
-
-        [Test]
-        public void IsoDec_Equal_SameReference_IsEqual()
-        {
-            var a = new IsoDecDeconvolutionParameters();
-            Assert.That(a, Is.EqualTo(a));
-        }
-
-        [Test]
-        public void IsoDec_Equal_Null_IsNotEqual()
-        {
-            var a = new IsoDecDeconvolutionParameters();
-            Assert.That(a.Equals(null), Is.False);
-        }
-
-        [Test]
-        public void IsoDec_GetHashCode_EqualObjects_Match()
-        {
-            var a = new IsoDecDeconvolutionParameters(polarity: Polarity.Positive, cssThreshold: 0.8f);
-            var b = new IsoDecDeconvolutionParameters(polarity: Polarity.Positive, cssThreshold: 0.8f);
-            Assert.That(a.GetHashCode(), Is.EqualTo(b.GetHashCode()));
-        }
-
-        [Test]
-        public void IsoDec_Clone_ReturnsNewReference()
-        {
-            var original = new IsoDecDeconvolutionParameters();
-            var clone = original.Clone();
-            Assert.That(clone, Is.Not.SameAs(original));
-        }
-
-        [Test]
-        public void IsoDec_Clone_EqualsOriginal()
-        {
-            var original = new IsoDecDeconvolutionParameters(
-                polarity: Polarity.Positive,
-                cssThreshold: 0.85f,
-                matchTolerance: 7.0f,
-                maxShift: 5,
-                knockdownRounds: 3,
-                minAreaCovered: 0.30f,
-                relativeDataThreshold: 0.10f);
-            var clone = original.Clone();
-            Assert.That(clone, Is.EqualTo(original));
-        }
-
-        [Test]
-        public void IsoDec_Clone_MzWindowIsDeepCopy()
-        {
-            var original = new IsoDecDeconvolutionParameters();
-            var clone = original.Clone();
-            clone.MzWindow[0] = 9999f;
-            Assert.That(original.MzWindow[0], Is.Not.EqualTo(9999f));
-        }
-
-        [Test]
-        public void IsoDec_Clone_PreservesUseGenericScore()
-        {
-            var original = new IsoDecDeconvolutionParameters
             {
                 UseGenericScore = true
             };

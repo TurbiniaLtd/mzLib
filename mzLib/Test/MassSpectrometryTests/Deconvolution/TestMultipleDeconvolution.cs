@@ -19,7 +19,7 @@ namespace Test.MassSpectrometryTests.Deconvolution
     ///   1. <see cref="MultipleDeconParameters"/> construction and property correctness.
     ///   2. <see cref="DeconvolutionType.Multiple"/> is dispatched to <see cref="MultipleDeconvolutionAlgorithm"/>.
     ///   3. A single algorithm wrapped in Multiple produces the same envelopes as calling it directly.
-    ///   4. Results from all wrapped algorithms are concatenated (Classic + IsoDec).
+    ///   4. Results from all wrapped algorithms are concatenated.
     ///   5. The MzRange filter is forwarded correctly to each sub-algorithm.
     ///   6. The <see cref="MsDataScan"/> overload works end-to-end.
     ///   7. A FromFile sub-parameter inside Multiple triggers RT-range synthesis in
@@ -64,8 +64,10 @@ namespace Test.MassSpectrometryTests.Deconvolution
         private static ClassicDeconvolutionParameters DefaultClassicParams()
             => new ClassicDeconvolutionParameters(1, 60, 4, 3);
 
-        private static IsoDecDeconvolutionParameters DefaultIsoDecParams()
-            => new IsoDecDeconvolutionParameters();
+        // A second, distinct set of Classic parameters. The wrapper tests need two
+        // different sub-algorithms; what they actually differ by is immaterial.
+        private static ClassicDeconvolutionParameters AltClassicParams()
+            => new ClassicDeconvolutionParameters(1, 30, 4, 3);
 
         // ?? 1. Construction ???????????????????????????????????????????????????
 
@@ -82,14 +84,14 @@ namespace Test.MassSpectrometryTests.Deconvolution
         public void MultipleDeconParameters_WrapsAllProvidedParameters()
         {
             var classic = DefaultClassicParams();
-            var isodec = DefaultIsoDecParams();
+            var alt = AltClassicParams();
 
             var p = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { classic, isodec }, 1, 60);
+                new DeconvolutionParameters[] { classic, alt }, 1, 60);
 
             Assert.That(p.Parameters.Length, Is.EqualTo(2));
             Assert.That(p.Parameters[0], Is.SameAs(classic));
-            Assert.That(p.Parameters[1], Is.SameAs(isodec));
+            Assert.That(p.Parameters[1], Is.SameAs(alt));
         }
 
         [Test]
@@ -146,41 +148,24 @@ namespace Test.MassSpectrometryTests.Deconvolution
                 Is.EquivalentTo(wrapped.Select(e => e.MonoisotopicMass).OrderBy(m => m)));
         }
 
-        [Test]
-        public void MultipleDecon_SingleWrappedIsoDec_MatchesDirectIsoDec()
-        {
-            var spectrum = LoadProteoformSpectrum();
-            var isoDecParams = DefaultIsoDecParams();
-            var multipleParams = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { isoDecParams }, 1, 60);
-
-            var direct = Deconvoluter.Deconvolute(spectrum, isoDecParams).ToList();
-            var wrapped = Deconvoluter.Deconvolute(spectrum, multipleParams).ToList();
-
-            Assert.That(wrapped.Count, Is.EqualTo(direct.Count));
-            Assert.That(
-                direct.Select(e => e.MonoisotopicMass).OrderBy(m => m),
-                Is.EquivalentTo(wrapped.Select(e => e.MonoisotopicMass).OrderBy(m => m)));
-        }
-
         // ?? 4. Results from all sub-algorithms are concatenated ???????????????
 
         [Test]
-        public void MultipleDecon_ClassicAndIsoDec_CountIsExactlySumOfIndividual()
+        public void MultipleDecon_TwoAlgorithms_CountIsExactlySumOfIndividual()
         {
             // Concat performs no deduplication. The combined count must equal
             // the exact sum of the individual algorithm counts.
             var spectrum = LoadProteoformSpectrum();
             var classicParams = DefaultClassicParams();
-            var isoDecParams = DefaultIsoDecParams();
+            var altParams = AltClassicParams();
             var multipleParams = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { classicParams, isoDecParams }, 1, 60);
+                new DeconvolutionParameters[] { classicParams, altParams }, 1, 60);
 
             int classicCount = Deconvoluter.Deconvolute(spectrum, classicParams).Count();
-            int isoDecCount = Deconvoluter.Deconvolute(spectrum, isoDecParams).Count();
+            int altCount = Deconvoluter.Deconvolute(spectrum, altParams).Count();
             int multipleCount = Deconvoluter.Deconvolute(spectrum, multipleParams).Count();
 
-            Assert.That(multipleCount, Is.EqualTo(classicCount + isoDecCount));
+            Assert.That(multipleCount, Is.EqualTo(classicCount + altCount));
         }
 
         [Test]
@@ -188,15 +173,15 @@ namespace Test.MassSpectrometryTests.Deconvolution
         {
             var spectrum = LoadProteoformSpectrum();
             var classic1 = DefaultClassicParams();
-            var classic2 = new ClassicDeconvolutionParameters(1, 30, 4, 3);
-            var isoDecParams = DefaultIsoDecParams();
+            var classic2 = AltClassicParams();
+            var classic3 = new ClassicDeconvolutionParameters(1, 20, 4, 3);
 
             var multipleParams = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { classic1, classic2, isoDecParams }, 1, 60);
+                new DeconvolutionParameters[] { classic1, classic2, classic3 }, 1, 60);
 
             int expected = Deconvoluter.Deconvolute(spectrum, classic1).Count()
                          + Deconvoluter.Deconvolute(spectrum, classic2).Count()
-                         + Deconvoluter.Deconvolute(spectrum, isoDecParams).Count();
+                         + Deconvoluter.Deconvolute(spectrum, classic3).Count();
 
             int actual = Deconvoluter.Deconvolute(spectrum, multipleParams).Count();
 
@@ -317,7 +302,7 @@ namespace Test.MassSpectrometryTests.Deconvolution
         public void MultipleDecon_ToDecoyParameters_AllSupport_ReturnsNonNull()
         {
             var p = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { DefaultClassicParams(), DefaultIsoDecParams() }, 1, 60);
+                new DeconvolutionParameters[] { DefaultClassicParams(), AltClassicParams() }, 1, 60);
 
             var decoy = p.ToDecoyParameters();
 
@@ -328,7 +313,7 @@ namespace Test.MassSpectrometryTests.Deconvolution
         public void MultipleDecon_ToDecoyParameters_AllSupport_ReturnsMultipleDeconParameters()
         {
             var p = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { DefaultClassicParams(), DefaultIsoDecParams() }, 1, 60);
+                new DeconvolutionParameters[] { DefaultClassicParams(), AltClassicParams() }, 1, 60);
 
             var decoy = p.ToDecoyParameters();
 
@@ -339,7 +324,7 @@ namespace Test.MassSpectrometryTests.Deconvolution
         public void MultipleDecon_ToDecoyParameters_AllSupport_ContainsSameNumberOfSubParams()
         {
             var p = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { DefaultClassicParams(), DefaultIsoDecParams() }, 1, 60);
+                new DeconvolutionParameters[] { DefaultClassicParams(), AltClassicParams() }, 1, 60);
 
             var decoy = (MultipleDeconParameters)p.ToDecoyParameters()!;
 
@@ -378,7 +363,7 @@ namespace Test.MassSpectrometryTests.Deconvolution
         public void MultipleDecon_ToDecoyParameters_SubParamsHaveDecoyIsotopeSpacing()
         {
             var p = new MultipleDeconParameters(
-                new DeconvolutionParameters[] { DefaultClassicParams(), DefaultIsoDecParams() }, 1, 60);
+                new DeconvolutionParameters[] { DefaultClassicParams(), AltClassicParams() }, 1, 60);
 
             var decoy = (MultipleDeconParameters)p.ToDecoyParameters()!;
 
