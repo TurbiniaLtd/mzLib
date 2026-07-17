@@ -1,0 +1,2 @@
+dotnet pack .\MzLibUtil\MzLibUtil.csproj -c Release -p:Platform=x64 --no-build -p:NuspecFile=../mzLib.nuspec  -p:NuspecBasePath=.. -p:NuspecProperties="version=XXXX-beta.1;Configuration=Release" -o ..\artifacts 
+dotnet pack .\MzLibUtil\MzLibUtil.csproj -c Release -p:Platform=x64 --no-build -p:NuspecFile=../mzLib.Readers.x64.nuspec  -p:NuspecBasePath=.. -p:NuspecProperties="version=XXXX-beta.1;Configuration=Release" -o ..\artifacts 
