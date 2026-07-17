@@ -26,7 +26,15 @@
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <DebugType>portable</DebugType>
+    <!--
+      embedded puts the portable PDB inside the assembly, so SourceLink travels
+      with the dll. The nuspecs pack assemblies only, so this is what makes the
+      published packages debuggable without a symbol server or a .snupkg.
+
+      SourceLink resolves the repository from the 'origin' remote, so build from
+      a clone whose origin is this fork; otherwise the wrong URL is baked in.
+    -->
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
 </Project>
